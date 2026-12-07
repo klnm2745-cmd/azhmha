@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ازهمنا</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf7f8;--surface:#fff;--text:#22141a;--muted:#75636b;--accent:#e11d48;--accent-text:#fff;--border:#efe0e5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12090d;--surface:#1e1217;--text:#f6eaee;--muted:#b49ba5;--accent:#fb7185;--accent-text:#1f0509;--border:#3a252d}}
+:root[data-theme="dark"]{--bg:#12090d;--surface:#1e1217;--text:#f6eaee;--muted:#b49ba5;--accent:#fb7185;--accent-text:#1f0509;--border:#3a252d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tajawal,system-ui,sans-serif;line-height:1.6}
+header,main,footer{max-width:960px;margin:0 auto;padding:16px 20px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.3rem;line-height:1.1}
+.logo small{display:block;font-weight:400;font-size:.72rem;color:var(--muted)}
+.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#be123c,#f97316);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;flex:none}
+.cartbtn{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer}
+.hero{margin:24px 0 8px;padding:40px 28px;border-radius:20px;background:linear-gradient(135deg,#4c0519,#e11d48 60%,#f97316);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"▶";position:absolute;left:24px;top:50%;transform:translateY(-50%);font-size:7rem;color:rgba(255,255,255,.14)}
+.hero>*{position:relative;z-index:1}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.8rem;margin-bottom:12px}
+.hero .btn{background:#fff;color:#22141a}
+.hero h1{font-size:clamp(1.7rem,6vw,2.6rem);margin:0 0 8px;line-height:1.25}
+.hero p{color:rgba(255,255,255,.9);margin:0 0 20px;max-width:32em}
+.btn{background:var(--accent);color:var(--accent-text);border:0;border-radius:10px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+h2{margin:32px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;position:relative}
+.thumb{height:120px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:2.6rem;color:#fff}
+.off{position:absolute;top:24px;right:24px;background:#fff;color:#be123c;font-size:.78rem;font-weight:700;border-radius:999px;padding:1px 10px}
+.card h3{margin:0;font-size:1.05rem}
+.card ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:.9rem;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font-weight:700;font-size:1.15rem}
+.price s{color:var(--muted);font-weight:400;font-size:.9rem;margin-inline-start:6px}
+.terms{margin-top:24px;padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.terms h3{margin:0 0 6px}
+.terms ul{margin:0;padding-inline-start:18px;color:var(--muted)}
+#cart{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin-top:24px}
+#cart li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);list-style:none}
+#cart ul{padding:0;margin:0 0 12px}
+.hidden{display:none}
+#msg{color:var(--muted);margin-top:8px}
+.paybox{margin-top:16px;padding:16px;border:1px dashed var(--accent);border-radius:12px}
+.paybox h3{margin:0 0 8px}
+.kv{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0}
+.kv span{color:var(--muted)}
+.kv strong{word-break:break-all}
+.copy{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:2px 10px;font:inherit;cursor:pointer}
+.paybox ol{padding-inline-start:20px;color:var(--muted)}
+footer{color:var(--muted);font-size:.85rem;text-align:center;border-top:1px solid var(--border);margin-top:40px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span class="avatar" aria-hidden="true">ز</span><span>ازهمنا<small>اشتراكات ترفيه بأسعار مخفّضة</small></span></div>
+  <button class="cartbtn" id="cartBtn">السلة (<span id="count">0</span>)</button>
+</header>
+<main>
+  <section class="hero">
+    <span class="badge">عروض اليوم</span>
+    <h1>اشتراكات المسلسلات والأفلام بأقل سعر</h1>
+    <p>نتفليكس وشاهد بجودة 4K بأسعار مخفّضة. اختر اشتراكك وادفع وراسلنا.</p>
+    <a class="btn" href="#products">شاهد العروض</a>
+  </section>
+
+  <h2 id="products">المنتجات</h2>
+  <div class="grid" id="grid"></div>
+
+  <section class="terms">
+    <h3>شروط مهمة</h3>
+    <ul>
+      <li>لا يتم الاسترجاع بعد تفعيل الاشتراك.</li>
+      <li>يتم التفعيل بعد التأكد من وصول التحويل.</li>
+      <li>أرسل إثبات التحويل عبر تيليجرام لاستلام اشتراكك.</li>
+    </ul>
+  </section>
+
+  <section id="cart" class="hidden">
+    <h2 style="margin-top:0">سلتك</h2>
+    <ul id="items"></ul>
+    <div class="row"><strong>الإجمالي: <span id="total">0</span> ر.س</strong>
+      <button class="btn" id="checkout">إتمام الشراء</button></div>
+    <div id="msg"></div>
+    <div id="pay" class="paybox hidden">
+      <h3>طريقة الدفع</h3>
+      <p style="margin:0">حوّل مبلغ <strong><span id="payTotal"></span> ر.س</strong> إلى الحساب التالي:</p>
+      <div class="kv"><span>الاسم</span><strong>متجر</strong></div>
+      <div class="kv"><span>الآيبان</span><strong dir="ltr" id="iban">SA3530100991107831088833</strong><button class="copy" id="copyIban">نسخ</button></div>
+      <ol>
+        <li>حوّل المبلغ للحساب أعلاه</li>
+        <li>أرسل صورة إثبات التحويل مع أسماء منتجاتك في تيليجرام</li>
+        <li>تستلم اشتراكك بعد التأكد من وصول المبلغ</li>
+      </ol>
+      <a class="btn" href="https://t.me/ver1ey" target="_blank" rel="noopener">راسلنا على تيليجرام</a>
+    </div>
+  </section>
+</main>
+<footer>© ازهمنا. جميع الحقوق محفوظة.</footer>
+
+<script>
+// ✏️ عدّل المنتجات من هنا: old = السعر قبل الخصم (اختياري)
+const PRODUCTS = [
+  {id:1, name:"نتفليكس شهر 4K", price:9.99, old:19, icon:"🎬", bg:"linear-gradient(135deg,#7f1d1d,#e11d48)",
+   feats:["اشتراك لمدة شهر كامل","جودة 4K","لا يتم الاسترجاع بعد التفعيل"]},
+  {id:2, name:"شاهد شهر 4K", price:12.99, old:22, icon:"📺", bg:"linear-gradient(135deg,#065f46,#10b981)",
+   feats:["اشتراك لمدة شهر كامل","جودة 4K","لا يتم الاسترجاع بعد التفعيل"]},
+  {id:3, name:"نتفليكس 3 شهور 4K", price:29.99, icon:"🍿", bg:"linear-gradient(135deg,#4c0519,#f97316)",
+   feats:["اشتراك لمدة 3 شهور","جودة 4K","لا يتم الاسترجاع بعد التفعيل"]},
+  {id:4, name:"ديزني بلس شهر 4K", price:11.99, old:20, icon:"✨", bg:"linear-gradient(135deg,#1e3a8a,#3b82f6)",
+   feats:["اشتراك لمدة شهر كامل","جودة 4K","لا يتم الاسترجاع بعد التفعيل"]},
+  {id:5, name:"سبوتيفاي بريميوم شهر", price:7.99, old:16, icon:"🎧", bg:"linear-gradient(135deg,#14532d,#22c55e)",
+   feats:["اشتراك لمدة شهر كامل","بدون إعلانات","لا يتم الاسترجاع بعد التفعيل"]},
+  {id:6, name:"يوتيوب بريميوم شهر", price:8.99, old:18, icon:"▶️", bg:"linear-gradient(135deg,#450a0a,#dc2626)",
+   feats:["اشتراك لمدة شهر كامل","بدون إعلانات","لا يتم الاسترجاع بعد التفعيل"]}
+];
+const cart = {};
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n.toFixed(2));
+
+$("grid").innerHTML = PRODUCTS.map(p => `
+  <div class="card">
+    <div class="thumb" style="background:${p.bg}">${p.icon}</div>
+    ${p.old ? `<span class="off">خصم ${Math.round((1 - p.price / p.old) * 100)}%</span>` : ""}
+    <h3>${p.name}</h3>
+    <ul>${p.feats.map(f => `<li>${f}</li>`).join("")}</ul>
+    <div class="row"><span class="price">${p.price} ر.س${p.old ? `<s>${p.old}</s>` : ""}</span>
+    <button class="btn" data-id="${p.id}">أضف للسلة</button></div>
+  </div>`).join("");
+
+$("grid").addEventListener("click", e => {
+  const id = e.target.dataset.id;
+  if (!id) return;
+  cart[id] = true;
+  render();
+});
+
+function render(){
+  const ids = Object.keys(cart);
+  const list = PRODUCTS.filter(p => ids.includes(String(p.id)));
+  $("count").textContent = list.length;
+  $("items").innerHTML = list.map(p => `<li><span>${p.name}</span><span>${p.price} ر.س</span></li>`).join("");
+  $("total").textContent = fmt(list.reduce((s,p) => s + p.price, 0));
+  $("cart").classList.toggle("hidden", list.length === 0);
+}
+$("cartBtn").onclick = () => $("cart").scrollIntoView({behavior:"smooth"});
+$("checkout").onclick = () => {
+  $("payTotal").textContent = $("total").textContent;
+  $("pay").classList.remove("hidden");
+  $("msg").textContent = "";
+  $("pay").scrollIntoView({behavior:"smooth"});
+};
+$("copyIban").onclick = async () => {
+  try { await navigator.clipboard.writeText($("iban").textContent); $("msg").textContent = "تم نسخ الآيبان"; }
+  catch (e) { $("msg").textContent = "تعذّر النسخ، انسخه يدوياً"; }
+};
+</script>
+</body>
+</html>
